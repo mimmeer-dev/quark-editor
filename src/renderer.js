@@ -12,8 +12,10 @@
  * https://electronjs.org/docs/tutorial/security
  */
 
-import './index.css';
+import { EditorView, basicSetup } from 'codemirror';
 
-console.log(
-  '👋 This message is being logged by the renderer process, included via Vite',
-);
+const editor = new EditorView({
+  doc: 'console.log("Hello, World!");',
+  extensions: [basicSetup],
+  parent: document.querySelector('.editor')
+});
