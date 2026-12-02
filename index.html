@@ -4,9 +4,12 @@
     <meta charset="UTF-8" />
     <title>Quark</title>
     <link rel="stylesheet" href="src/index.css">
+    <link rel="preload" href="editor/index.html">
   </head>
   <body>
-    <div class="editor"></div>
+    <div class="editor_view">
+      <iframe src="editor/" frameborder="0"></iframe>
+    </div>
     <script type="module" src="/src/renderer.js"></script>
   </body>
 </html>
