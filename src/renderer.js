@@ -12,10 +12,11 @@
  * https://electronjs.org/docs/tutorial/security
  */
 
+import { javascript } from '@codemirror/lang-javascript';
 import { EditorView, basicSetup } from 'codemirror';
 
 const editor = new EditorView({
   doc: 'console.log("Hello, World!");',
-  extensions: [basicSetup],
+  extensions: [basicSetup, javascript()],
   parent: document.querySelector('.editor')
 });

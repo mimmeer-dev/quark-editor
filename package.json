@@ -35,6 +35,7 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
+    "@codemirror/lang-javascript": "^6.2.5",
     "codemirror": "^6.0.2",
     "electron-squirrel-startup": "^1.0.1"
   }
