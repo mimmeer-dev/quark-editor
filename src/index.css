@@ -5,29 +5,61 @@ html,body {
   margin: 0;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+#editor-view {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+}
+
+#editor-view * {
+  flex: 1;
+  overflow: hidden;
+}
+
+iframe {
+  border: none;
+}
+
 .editor {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+  display: none;
 }
 
-.editor_view {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+.active {
+  display: block;
 }
 
-.editor_view * {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+#tab-bar {
+  height: 6cqh;
+  padding: 0.5rem 0.5rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 2.4cqw;
 }
 
-.cm-editor {
-  height: 100%;
-  width: 100%;
+.tab-item {
+  flex: 1;
+  padding: 0.5cqh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8cqw;
+  background: #eee;
+  color: #000;
 }
 
-.cm-scroller {
-  overflow: auto;
+.tab-item * {
+  margin: 0;
+}
+
+.tab-item.active {
+  background: #3e6eff;
+  color: #fff;
 }

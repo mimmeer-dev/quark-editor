@@ -1,22 +1,47 @@
+const editorView = document.getElementById("editor-view")
+const tabBar = document.getElementById("tab-bar")
+const allEditorTabs = []
+
+function selectTab(i) {
+  for (const tab of allEditorTabs) {
+    tab.iframe.classList.remove("active")
+    tab.tabBarItem.classList.remove("active")
+  }
+  allEditorTabs[i].iframe.classList.add("active")
+  allEditorTabs[i].tabBarItem.classList.add("active")
+}
+
+function btow(string) {
+  return btoa(string).replace("+", "-").replace("/", "_")
+}
+
 /**
- * This file will automatically be loaded by vite and run in the "renderer" context.
- * To learn more about the differences between the "main" and the "renderer" context in
- * Electron, visit:
- *
- * https://electronjs.org/docs/tutorial/process-model
- *
- * By default, Node.js integration in this file is disabled. When enabling Node.js integration
- * in a renderer process, please be aware of potential security implications. You can read
- * more about security risks here:
- *
- * https://electronjs.org/docs/tutorial/security
+ * Open a new tab
+ * @param {string} filePath The file path of the file to open
  */
+function addTab(filePath) {
+  let fileName = filePath.slice(filePath.lastIndexOf("/")+1)
+  let frame = document.createElement("iframe");
+  frame.src = `/editor/index.html?filePath=${btow(filePath)}`
+  frame.classList.add("editor")
+  editorView.appendChild(frame)
 
-import { javascript } from '@codemirror/lang-javascript';
-import { EditorView, basicSetup } from 'codemirror';
+  let tab = document.createElement("div")
+  let title = document.createElement("p")
+  let closeButton = document.createElement("button")
+  title.innerText = fileName
+  closeButton.innerText = "x"
+  tab.appendChild(title)
+  tab.appendChild(closeButton)
+  tab.classList.add("tab-item")
+  tabBar.appendChild(tab)
+  allEditorTabs.push({
+    "iframe": frame,
+    "tabBarItem": tab
+  })
+}
 
-const editor = new EditorView({
-  doc: 'console.log("Hello, World!");',
-  extensions: [basicSetup, javascript()],
-  parent: document.querySelector('.editor')
-});
+addTab("%/welcome/main.md")
+addTab("%/welcome/main2.md")
+
+selectTab(0)
