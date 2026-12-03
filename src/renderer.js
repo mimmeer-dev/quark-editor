@@ -1,14 +1,37 @@
 const editorView = document.getElementById("editor-view")
 const tabBar = document.getElementById("tab-bar")
-const allEditorTabs = []
+const allEditorTabs = new Map()
 
 function selectTab(i) {
-  for (const tab of allEditorTabs) {
-    tab.iframe.classList.remove("active")
-    tab.tabBarItem.classList.remove("active")
+  if (allEditorTabs.has(i)) {
+    allEditorTabs.forEach((tab) => {
+      tab.iframe.classList.remove("active")
+      tab.tabBarItem.classList.remove("active")
+    });
+    allEditorTabs.get(i).iframe.classList.add("active")
+    allEditorTabs.get(i).tabBarItem.classList.add("active")
   }
-  allEditorTabs[i].iframe.classList.add("active")
-  allEditorTabs[i].tabBarItem.classList.add("active")
+}
+
+function selectTabFromElement(e) {
+  selectTab(e.target.id)
+}
+
+function deleteTab(i) {
+  if (allEditorTabs.has(i)) {
+    /** @type {HTMLElement} */
+    let tabItm = allEditorTabs.get(i).tabBarItem
+    if (tabItm.classList.contains("active")) {
+      
+    }
+    allEditorTabs.get(i).iframe.remove()
+    allEditorTabs.get(i).tabBarItem.remove()
+    allEditorTabs.delete(i)
+  }
+}
+
+function deleteTabFromButton(e) {
+  deleteTab(e.currentTarget.parentElement.id)
 }
 
 function btow(string) {
@@ -31,17 +54,19 @@ function addTab(filePath) {
   let closeButton = document.createElement("button")
   title.innerText = fileName
   closeButton.innerText = "x"
+  closeButton.onclick = deleteTabFromButton
   tab.appendChild(title)
   tab.appendChild(closeButton)
   tab.classList.add("tab-item")
+  tab.id = self.crypto.randomUUID()
+  tab.onclick = selectTabFromElement
   tabBar.appendChild(tab)
-  allEditorTabs.push({
+  allEditorTabs.set(tab.id,{
     "iframe": frame,
     "tabBarItem": tab
   })
+  selectTab(tab.id)
 }
 
 addTab("%/welcome/main.md")
-addTab("%/welcome/main2.md")
-
-selectTab(0)
+addTab("%/welcome/code.js")

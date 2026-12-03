@@ -19,7 +19,7 @@ console.log(url)
 console.log(extension)
 
 if (path.split("/")[0] == "%") {
-    file = await (await fetch(url)).text()
+    file = await (await fetch("../"+url)).text()
 }
 
 const editor = new EditorView({
