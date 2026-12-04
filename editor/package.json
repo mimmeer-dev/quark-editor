@@ -1,0 +1,20 @@
+{
+  "name": "quark-editor",
+  "version": "1.0.0-alpha",
+  "description": "The Electron-based editor for Quark.",
+  "homepage": "https://github.com/mimmeer-dev/quark-editor#readme",
+  "bugs": {
+    "url": "https://github.com/mimmeer-dev/quark-editor/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mimmeer-dev/quark-editor.git"
+  },
+  "license": "AGPL-3.0-only",
+  "author": "Mimmeer",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

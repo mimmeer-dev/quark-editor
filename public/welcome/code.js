@@ -1,1 +1,0 @@
-console.log("this is a demo of Quark's multiple files.")
