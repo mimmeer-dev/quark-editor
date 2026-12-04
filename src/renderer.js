@@ -1,6 +1,7 @@
 const editorView = document.getElementById("editor-view")
 const tabBar = document.getElementById("tab-bar")
 const allEditorTabs = new Map()
+const tabHistory = []
 
 function selectTab(i) {
   if (allEditorTabs.has(i)) {
@@ -10,6 +11,7 @@ function selectTab(i) {
     });
     allEditorTabs.get(i).iframe.classList.add("active")
     allEditorTabs.get(i).tabBarItem.classList.add("active")
+    tabHistory.push(i)
   }
 }
 
@@ -19,10 +21,15 @@ function selectTabFromElement(e) {
 
 function deleteTab(i) {
   if (allEditorTabs.has(i)) {
-    /** @type {HTMLElement} */
+    /** @type {HTMLElement}*/
     let tabItm = allEditorTabs.get(i).tabBarItem
+    for (const tabHistoryItem in tabHistory) {
+      if (tabHistory[tabHistoryItem] == i) {
+        tabHistory.splice(tabHistoryItem, 1)
+      }
+    }
     if (tabItm.classList.contains("active")) {
-      
+      selectTab(tabHistory[tabHistory.length-1])
     }
     allEditorTabs.get(i).iframe.remove()
     allEditorTabs.get(i).tabBarItem.remove()
