@@ -1033,10 +1033,6 @@ module.exports = require("util");
 /******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
 /******/ 	};
 /******/ 	
-/******/ 	/* webpack/runtime/compat */
-/******/ 	
-/******/ 	if (typeof __webpack_require__ !== 'undefined') __webpack_require__.ab = __dirname + "/native_modules/";
-/******/ 	
 /************************************************************************/
 let __webpack_exports__ = {};
 // This entry needs to be wrapped in an IIFE because it needs to be in strict mode.
@@ -1062,9 +1058,12 @@ const createWindow = () => {
   const mainWindow = new electron__WEBPACK_IMPORTED_MODULE_0__.BrowserWindow({
     height: 600,
     width: 800,
+    minHeight: 370,
+    minWidth: 500,
     webPreferences: {
       preload: '/Users/archie/Docs/quark-editor/editor/.webpack/renderer/main_window/preload.cjs',
     },
+    useContentSize: true
   });
 
   // and load the index.html of the app.
