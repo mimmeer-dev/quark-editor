@@ -1,0 +1,45 @@
+html,body {
+  width: 100dvw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+}
+
+.main-pane {
+  flex: 1;
+  background-color: pink;
+  display: flex;
+  flex-direction: column;
+}
+
+.left-pane {
+  width: 25dvw;
+  min-width: 240px;
+  background-color: paleturquoise;
+}
+
+.lower-pane {
+  height: 25dvh;
+  min-height: 130px;
+  background-color: palegoldenrod;
+}
+
+.tab-contents {
+  flex: 1;
+}
+
+.tab-bar {
+  height: 40px;
+  background-color: palegreen;
+}
